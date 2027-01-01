@@ -21,7 +21,7 @@
         🙏🏻 ดอกไม้สด & ชุดไหว้พระตามพิธีการ
       </div>
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">เรือนดอกไม้คุณย่า</h1>
-      <p id="shopBannerText" class="text-amber-100 text-sm mt-1.5">
+      <p class="text-amber-100 text-sm mt-1.5">
         จำหน่ายดอกไม้ไหว้วันพระและรับจัดดอกไม้ตามพิธีการและเทศกาลต่างๆ
       </p>
 
@@ -78,7 +78,7 @@
         <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
 
         <!-- รายการสินค้า -->
-        <div id="productList" class="space-y-2.5"></div>
+        <div id="productList" class="space-y-3"></div>
       </section>
 
       <!-- สรุปรายการที่เลือก -->
@@ -144,41 +144,30 @@
         </div>
       </section>
 
-      <!-- 3. การชำระเงิน -->
+      <!-- 3. การชำระเงิน (โอนเงินอย่างเดียว) -->
       <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-200/80 space-y-3">
-        <h2 class="text-lg font-bold text-stone-900">3. วิธีชำระเงิน</h2>
-        <div class="grid grid-cols-2 gap-2.5 text-sm">
-          <label class="flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 font-medium">
-            <input type="radio" name="paymentMethod" value="โอนเงินเข้าบัญชี" checked onchange="togglePayment()" class="accent-amber-600">
-            <span>โอนเงินเข้าบัญชี</span>
-          </label>
-          <label class="flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 font-medium">
-            <input type="radio" name="paymentMethod" value="ชำระเงินปลายทาง / หน้างาน" onchange="togglePayment()" class="accent-amber-600">
-            <span>จ่ายปลายทาง</span>
-          </label>
-        </div>
+        <h2 class="text-lg font-bold text-stone-900">3. ชำระเงินและแนบสลิป</h2>
 
-        <!-- กล่องข้อมูลบัญชี -->
-        <div id="bankBox" class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm space-y-2.5">
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
               <p class="font-bold text-emerald-900">ธนาคารกสิกรไทย (KBANK)</p>
-              <p class="text-lg font-bold text-emerald-700 tracking-wide mt-0.5">051-1241-189</p>
-              <p id="accountNameDisplay" class="text-xs text-emerald-800"></p>
+              <p class="text-xl font-bold text-emerald-700 tracking-wide mt-0.5">051-1241-189</p>
+              <p id="accountNameDisplay" class="text-xs text-emerald-800 mt-0.5"></p>
             </div>
             <button type="button" onclick="copyBankAccount()" id="copyBtn"
-              class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+              class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
               📋 คัดลอกเลขบัญชี
             </button>
           </div>
 
-          <div class="pt-2 border-t border-emerald-200/80">
+          <div class="pt-3 border-t border-emerald-200/80">
             <label class="block font-semibold text-emerald-900 mb-1.5 text-xs sm:text-sm">
               แนบสลิปการโอนเงิน *
             </label>
-            <input type="file" id="slipFile" accept="image/*" onchange="previewSlip(event)"
-              class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-medium hover:file:bg-emerald-700">
-            <img id="slipPreview" class="hidden mt-3 max-h-48 rounded-lg border border-emerald-200 mx-auto object-contain" alt="ตัวอย่างสลิป">
+            <input type="file" id="slipFile" accept="image/*" required onchange="previewSlip(event)"
+              class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-medium hover:file:bg-emerald-700 cursor-pointer">
+            <img id="slipPreview" class="hidden mt-3 max-h-52 rounded-lg border border-emerald-200 mx-auto object-contain bg-white" alt="ตัวอย่างสลิป">
           </div>
         </div>
       </section>
@@ -200,7 +189,7 @@
       </p>
       <div id="resultSummary" class="text-left text-xs bg-stone-50 p-3.5 rounded-xl border border-stone-200 whitespace-pre-line text-stone-700"></div>
       <p class="text-xs text-stone-500">
-        ทางร้านเรือนดอกไม้คุณย่าจะรีบจัดเตรียมดอกไม้สดๆ และจัดส่งตามรอบที่เลือกไว้ค่ะ
+        ทางร้านเรือนดอกไม้คุณย่าจะรีบตรวจสอบยอดและจัดเตรียมดอกไม้สดๆ ตามรอบที่เลือกไว้ค่ะ
       </p>
       <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
         <a href="https://line.me/ti/p/BXQbL5QrQ_" target="_blank" rel="noopener"
@@ -216,7 +205,7 @@
   </main>
 
   <!-- แถบสรุปยอดลอยด้านล่าง -->
-  <div id="floatingBar" class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-amber-200 shadow-lg px-4 py-3 z-40 transition-transform">
+  <div id="floatingBar" class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-amber-200 shadow-lg px-4 py-3 z-40">
     <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
       <div>
         <div class="text-xs text-stone-500">รวม <span id="floatCount" class="font-bold text-stone-800">0</span> รายการ</div>
@@ -229,14 +218,32 @@
     </div>
   </div>
 
+  <!-- หน้าต่างขยายดูรูปสินค้าขนาดใหญ่ -->
+  <div id="imageModal" onclick="closeImageModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl">
+      <div class="relative bg-stone-100">
+        <img id="modalImg" src="" alt="" class="w-full max-h-80 object-contain bg-stone-900">
+        <button type="button" onclick="closeImageModal()"
+          class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/60 text-white font-bold flex items-center justify-center hover:bg-black/80">
+          ✕
+        </button>
+      </div>
+      <div class="p-4 space-y-1">
+        <h3 id="modalTitle" class="font-bold text-stone-900 text-base"></h3>
+        <p id="modalDesc" class="text-xs text-stone-500 leading-relaxed"></p>
+        <p id="modalPrice" class="text-base font-bold text-amber-700 pt-1"></p>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
-    // ตั้งค่าร้าน (แก้ไขราคา/ชื่อบัญชี/ค่าส่ง ตรงนี้ได้ตลอด)
+    // ตั้งค่าร้าน (แก้ไขราคา/ชื่อบัญชี/ค่าส่ง/รูปสินค้า ตรงนี้)
     // ==========================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-fAbmY4QhbGyQmQ_k6I-_EEmQ2ejUBLRyPoEY3vIfbN0koF7BWG_OM3BThaN3KHI/exec";
     const BANK_ACCOUNT_RAW = "0511241189";
-    const BANK_ACCOUNT_NAME = ""; // ถ้าอยากให้โชว์ชื่อบัญชี ใส่ในเครื่องหมายคำพูดได้เลย เช่น "ชื่อบัญชี: นาง..."
-    const SHIPPING_FEE = 0;       // ใส่ 0 = แสดงว่า "ตามระยะทาง / แจ้งยืนยัน", ถ้าอยากคิดค่าส่งคงที่ให้ใส่ตัวเลข เช่น 30 หรือ 50
+    const BANK_ACCOUNT_NAME = ""; // ใส่ชื่อบัญชีในเครื่องหมายคำพูดได้เลย เช่น "ชื่อบัญชี: นาง..."
+    const SHIPPING_FEE = 0;       // ใส่ 0 = "ตามระยะทาง / แจ้งยืนยัน", ถ้าคิดค่าส่งคงที่ใส่ตัวเลข เช่น 30
 
     const CATEGORIES = [
       "ทั้งหมด",
@@ -246,51 +253,59 @@
       "ธูป & เทียน"
     ];
 
+    const CAT_ICONS = {
+      "ชุดไหว้จัดเซ็ต": "🙏🏻",
+      "ดอกไม้ & พวงมาลัย": "💐",
+      "ผลไม้ & ของไหว้": "🍊",
+      "ธูป & เทียน": "🕯️"
+    };
+
+    // วิธีใส่รูป: อัปโหลดรูปลงโฟลเดอร์ images/ ใน GitHub แล้วตั้งชื่อไฟล์ให้ตรงกับ img ด้านล่าง (เช่น 101.jpg)
     const PRODUCTS = [
       // --- ชุดไหว้จัดเซ็ต ---
-      { id: 101, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดเล็ก)", price: 199, desc: "ผลไม้ 5 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 5 พวง", tag: "ขายดี" },
-      { id: 102, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดใหญ่)", price: 299, desc: "ผลไม้ 9 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 9 พวง", tag: "ขายดี" },
-      { id: 103, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดเล็ก)", price: 349, desc: "ผลไม้ 5 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + กุหลาบแดง 9 ดอก", tag: "แนะนำ" },
-      { id: 104, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดใหญ่)", price: 459, desc: "ผลไม้ 9 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + พานพุ่มกุหลาบแดง 9 ดอก", tag: "ครบชุด" },
-      { id: 105, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (เล็ก)", price: 20, desc: "ชุดไหว้ขนาดเล็ก" },
-      { id: 106, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (ใหญ่)", price: 35, desc: "ชุดไหว้ขนาดใหญ่" },
-      { id: 107, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (เล็ก)", price: 40, desc: "ชุดไหว้ขนาดเล็ก" },
-      { id: 108, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (ใหญ่)", price: 60, desc: "ชุดไหว้ขนาดใหญ่" },
+      { id: 101, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดเล็ก)", price: 199, desc: "ผลไม้ 5 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 5 พวง", tag: "ขายดี", img: "images/101.jpg" },
+      { id: 102, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดใหญ่)", price: 299, desc: "ผลไม้ 9 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 9 พวง", tag: "ขายดี", img: "images/102.jpg" },
+      { id: 103, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดเล็ก)", price: 349, desc: "ผลไม้ 5 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + กุหลาบแดง 9 ดอก", tag: "แนะนำ", img: "images/103.jpg" },
+      { id: 104, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดใหญ่)", price: 459, desc: "ผลไม้ 9 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + พานพุ่มกุหลาบแดง 9 ดอก", tag: "ครบชุด", img: "images/104.jpg" },
+      { id: 105, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (เล็ก)", price: 20, desc: "ชุดไหว้ขนาดเล็ก", img: "images/105.jpg" },
+      { id: 106, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (ใหญ่)", price: 35, desc: "ชุดไหว้ขนาดใหญ่", img: "images/106.jpg" },
+      { id: 107, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (เล็ก)", price: 40, desc: "ชุดไหว้ขนาดเล็ก", img: "images/107.jpg" },
+      { id: 108, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (ใหญ่)", price: 60, desc: "ชุดไหว้ขนาดใหญ่", img: "images/108.jpg" },
 
       // --- ดอกไม้ & พวงมาลัย ---
-      { id: 201, cat: "ดอกไม้ & พวงมาลัย", name: "กล้วยไม้ (กำละ)", price: 25, desc: "ดอกไม้สดสำหรับบูชาพระ" },
-      { id: 202, cat: "ดอกไม้ & พวงมาลัย", name: "ดาวเรือง (กำละ)", price: 20, desc: "ดอกดาวเรืองสีสด" },
-      { id: 203, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (กำละ)", price: 25, desc: "ดอกบัวไหว้พระ" },
-      { id: 204, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (ช่อละ 10 ดอก)", price: 85, desc: "จัดช่อ 10 ดอกสวยงาม" },
-      { id: 205, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกกุหลาบ (ห่อละ 5 ดอก)", price: 85, desc: "ช่วงนี้กุหลาบแดงราคาปรับขึ้นค่ะ" },
-      { id: 206, cat: "ดอกไม้ & พวงมาลัย", name: "มัมมาเล (ห่อละ)", price: 35, desc: "ดอกมัมมาเลสด" },
-      { id: 207, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกไม้แต่งถ้วย (ถ้วยละ)", price: 45, desc: "จัดแต่งพร้อมวางบูชา" },
-      { id: 208, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (กุหลาบ)", price: 10, desc: "พวงมาลัยดอกกุหลาบขนาดเล็ก" },
-      { id: 209, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (ดาวเรือง)", price: 10, desc: "พวงมาลัยดอกดาวเรืองขนาดเล็ก" },
-      { id: 210, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (เล็ก)", price: 15, desc: "ขนาดเล็ก" },
-      { id: 211, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (ใหญ่)", price: 30, desc: "ขนาดใหญ่" },
-      { id: 212, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยดาวเรือง", price: 60, desc: "พวงใหญ่สีเหลืองทอง" },
+      { id: 201, cat: "ดอกไม้ & พวงมาลัย", name: "กล้วยไม้ (กำละ)", price: 25, desc: "ดอกไม้สดสำหรับบูชาพระ", img: "images/201.jpg" },
+      { id: 202, cat: "ดอกไม้ & พวงมาลัย", name: "ดาวเรือง (กำละ)", price: 20, desc: "ดอกดาวเรืองสีสด", img: "images/202.jpg" },
+      { id: 203, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (กำละ)", price: 25, desc: "ดอกบัวไหว้พระ", img: "images/203.jpg" },
+      { id: 204, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (ช่อละ 10 ดอก)", price: 85, desc: "จัดช่อ 10 ดอกสวยงาม", img: "images/204.jpg" },
+      { id: 205, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกกุหลาบ (ห่อละ 5 ดอก)", price: 85, desc: "ช่วงนี้กุหลาบแดงราคาปรับขึ้นค่ะ", img: "images/205.jpg" },
+      { id: 206, cat: "ดอกไม้ & พวงมาลัย", name: "มัมมาเล (ห่อละ)", price: 35, desc: "ดอกมัมมาเลสด", img: "images/206.jpg" },
+      { id: 207, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกไม้แต่งถ้วย (ถ้วยละ)", price: 45, desc: "จัดแต่งพร้อมวางบูชา", img: "images/207.jpg" },
+      { id: 208, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (กุหลาบ)", price: 10, desc: "พวงมาลัยดอกกุหลาบขนาดเล็ก", img: "images/208.jpg" },
+      { id: 209, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (ดาวเรือง)", price: 10, desc: "พวงมาลัยดอกดาวเรืองขนาดเล็ก", img: "images/209.jpg" },
+      { id: 210, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (เล็ก)", price: 15, desc: "ขนาดเล็ก", img: "images/210.jpg" },
+      { id: 211, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (ใหญ่)", price: 30, desc: "ขนาดใหญ่", img: "images/211.jpg" },
+      { id: 212, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยดาวเรือง", price: 60, desc: "พวงใหญ่สีเหลืองทอง", img: "images/212.jpg" },
 
       // --- ผลไม้ & ของไหว้ ---
-      { id: 301, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 5 อย่าง (แพ็คละ)", price: 100, desc: "คัดผลไม้มงคล 5 ชนิด" },
-      { id: 302, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 9 อย่าง (แพ็คละ)", price: 150, desc: "คัดผลไม้มงคล 9 ชนิด" },
-      { id: 303, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดเล็ก)", price: 40, desc: "ขนมไหว้พระพิฆเนศ" },
-      { id: 304, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดใหญ่)", price: 60, desc: "ขนมไหว้พระพิฆเนศ ชุดใหญ่" },
-      { id: 305, cat: "ผลไม้ & ของไหว้", name: "เนยกี + น้ำผึ้ง", price: 90, desc: "ของถวายบูชาองค์เทพ" },
-      { id: 306, cat: "ผลไม้ & ของไหว้", name: "เนยกี + ธัญพืช", price: 120, desc: "ของถวายบูชาองค์เทพ" },
-      { id: 307, cat: "ผลไม้ & ของไหว้", name: "ธัญพืช 9 อย่าง", price: 40, desc: "ธัญพืชมงคล 9 ชนิด" },
-      { id: 308, cat: "ผลไม้ & ของไหว้", name: "หมากพลู", price: 15, desc: "ชุดหมากพลูไหว้พระ/เจ้าที่" },
-      { id: 309, cat: "ผลไม้ & ของไหว้", name: "น้ำแดงขวดเล็ก", price: 10, desc: "สำหรับถวายบูชา" },
-      { id: 310, cat: "ผลไม้ & ของไหว้", name: "นมกล่องเล็ก", price: 10, desc: "สำหรับถวายบูชา" },
-      { id: 311, cat: "ผลไม้ & ของไหว้", name: "ข้าวตอก (ถุงละ)", price: 30, desc: "ข้าวตอกมงคล" },
-      { id: 312, cat: "ผลไม้ & ของไหว้", name: "บุหรี่", price: 10, desc: "สำหรับชุดไหว้" },
+      { id: 301, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 5 อย่าง (แพ็คละ)", price: 100, desc: "คัดผลไม้มงคล 5 ชนิด", img: "images/301.jpg" },
+      { id: 302, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 9 อย่าง (แพ็คละ)", price: 150, desc: "คัดผลไม้มงคล 9 ชนิด", img: "images/302.jpg" },
+      { id: 303, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดเล็ก)", price: 40, desc: "ขนมไหว้พระพิฆเนศ", img: "images/303.jpg" },
+      { id: 304, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดใหญ่)", price: 60, desc: "ขนมไหว้พระพิฆเนศ ชุดใหญ่", img: "images/304.jpg" },
+      { id: 305, cat: "ผลไม้ & ของไหว้", name: "เนยกี + น้ำผึ้ง", price: 90, desc: "ของถวายบูชาองค์เทพ", img: "images/305.jpg" },
+      { id: 306, cat: "ผลไม้ & ของไหว้", name: "เนยกี + ธัญพืช", price: 120, desc: "ของถวายบูชาองค์เทพ", img: "images/306.jpg" },
+      { id: 307, cat: "ผลไม้ & ของไหว้", name: "ธัญพืช 9 อย่าง", price: 40, desc: "ธัญพืชมงคล 9 ชนิด", img: "images/307.jpg" },
+      { id: 308, cat: "ผลไม้ & ของไหว้", name: "หมากพลู", price: 15, desc: "ชุดหมากพลูไหว้พระ/เจ้าที่", img: "images/308.jpg" },
+      { id: 309, cat: "ผลไม้ & ของไหว้", name: "น้ำแดงขวดเล็ก", price: 10, desc: "สำหรับถวายบูชา", img: "images/309.jpg" },
+      { id: 310, cat: "ผลไม้ & ของไหว้", name: "นมกล่องเล็ก", price: 10, desc: "สำหรับถวายบูชา", img: "images/310.jpg" },
+      { id: 311, cat: "ผลไม้ & ของไหว้", name: "ข้าวตอก (ถุงละ)", price: 30, desc: "ข้าวตอกมงคล", img: "images/311.jpg" },
+      { id: 312, cat: "ผลไม้ & ของไหว้", name: "บุหรี่", price: 10, desc: "สำหรับชุดไหว้", img: "images/312.jpg" },
 
       // --- ธูป & เทียน ---
-      { id: 401, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อใหญ่)", price: 120, desc: "ธูปหอมอย่างดี" },
-      { id: 402, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อเล็ก)", price: 30, desc: "ขนาดพกพา/ไหว้ประจำวันพระ" },
-      { id: 403, cat: "ธูป & เทียน", name: "ธูปพี่ไข่ (ห่อละ)", price: 35, desc: "ธูปขอโชคพี่ไข่" },
-      { id: 404, cat: "ธูป & เทียน", name: "เทียน (แพ็คละ)", price: 30, desc: "เทียนไหว้พระ" },
-      { id: 405, cat: "ธูป & เทียน", name: "กำยาน (ห่อละ)", price: 50, desc: "กำยานหอมจุดบูชา" }
+      { id: 401, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อใหญ่)", price: 120, desc: "ธูปหอมอย่างดี", img: "images/401.jpg" },
+      { id: 402, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อเล็ก)", price: 30, desc: "ขนาดพกพา/ไหว้ประจำวันพระ", img: "images/402.jpg" },
+      { id: 403, cat: "ธูป & เทียน", name: "ธูปพี่ไข่ (ห่อละ)", price: 35, desc: "ธูปขอโชคพี่ไข่", img: "images/403.jpg" },
+      { id: 404, cat: "ธูป & เทียน", name: "เทียน (แพ็คละ)", price: 30, desc: "เทียนไหว้พระ", img: "images/404.jpg" },
+      { id: 405, cat: "ธูป & เทียน", name: "กำยาน (ห่อละ)", price: 50, desc: "กำยานหอมจุดบูชา", img: "images/405.jpg" }
     ];
     // ==========================================
 
@@ -341,37 +356,80 @@
 
       container.innerHTML = filtered.map(p => {
         const qty = cart[p.id];
+        const fallbackIcon = CAT_ICONS[p.cat] || "💐";
         return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition ${
+          <div id="card-${p.id}" class="flex gap-3 p-3 rounded-xl border transition ${
             qty > 0 ? 'border-amber-400 bg-amber-50/40' : 'border-stone-200 bg-white'
           }">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="font-semibold text-sm text-stone-900">${p.name}</span>
-                ${p.tag ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${p.tag}</span>` : ''}
+            <!-- รูปสินค้า (แตะเพื่อขยาย) -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-amber-50 border border-amber-100 relative">
+              <img src="${p.img}" alt="${p.name}" loading="lazy"
+                onclick="openImageModal(${p.id})"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover cursor-zoom-in hover:scale-105 transition">
+              <div class="hidden w-full h-full flex flex-col items-center justify-center text-amber-700/70 select-none">
+                <span class="text-2xl">${fallbackIcon}</span>
               </div>
-              <div class="text-xs text-stone-500 mt-0.5 leading-snug">${p.desc}</div>
-              <div class="text-sm font-bold text-amber-700 mt-1">${p.price.toLocaleString()} บาท</div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="changeQty(${p.id}, -1)"
-                class="w-8 h-8 rounded-full border border-stone-300 bg-white hover:bg-stone-100 font-bold text-stone-700 flex items-center justify-center">-</button>
-              <span id="qty-${p.id}" class="w-6 text-center text-sm font-bold ${qty > 0 ? 'text-amber-700' : 'text-stone-500'}">${qty}</span>
-              <button type="button" onclick="changeQty(${p.id}, 1)"
-                class="w-8 h-8 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center justify-center shadow-sm">+</button>
+
+            <!-- รายละเอียด + ปุ่มบวกลบ -->
+            <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-semibold text-sm text-stone-900 leading-snug">${p.name}</span>
+                  ${p.tag ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${p.tag}</span>` : ''}
+                </div>
+                <div class="text-xs text-stone-500 mt-0.5 leading-snug line-clamp-2">${p.desc}</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mt-2 pt-1">
+                <div class="text-sm sm:text-base font-bold text-amber-700">${p.price.toLocaleString()} บาท</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="changeQty(${p.id}, -1)"
+                    class="w-8 h-8 rounded-full border border-stone-300 bg-white hover:bg-stone-100 font-bold text-stone-700 flex items-center justify-center">-</button>
+                  <span id="qty-${p.id}" class="w-6 text-center text-sm font-bold ${qty > 0 ? 'text-amber-700' : 'text-stone-500'}">${qty}</span>
+                  <button type="button" onclick="changeQty(${p.id}, 1)"
+                    class="w-8 h-8 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center justify-center shadow-sm">+</button>
+                </div>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    function openImageModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modalImg").src = p.img;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalPrice").textContent = p.price.toLocaleString() + " บาท";
+      document.getElementById("imageModal").classList.remove("hidden");
+    }
+
+    function closeImageModal() {
+      document.getElementById("imageModal").classList.add("hidden");
+    }
+
     function changeQty(id, delta) {
       cart[id] = Math.max(0, cart[id] + delta);
+      const qty = cart[id];
+
+      // อัปเดตเฉพาะตัวเลขและกรอบการ์ด (รูปไม่กระพริบ)
       const qtyEl = document.getElementById(`qty-${id}`);
       if (qtyEl) {
-        qtyEl.textContent = cart[id];
+        qtyEl.textContent = qty;
+        qtyEl.className = `w-6 text-center text-sm font-bold ${qty > 0 ? 'text-amber-700' : 'text-stone-500'}`;
       }
-      renderProducts();
+      const cardEl = document.getElementById(`card-${id}`);
+      if (cardEl) {
+        cardEl.classList.toggle("border-amber-400", qty > 0);
+        cardEl.classList.toggle("bg-amber-50/40", qty > 0);
+        cardEl.classList.toggle("border-stone-200", qty === 0);
+        cardEl.classList.toggle("bg-white", qty === 0);
+      }
+
       updateSummary();
     }
 
@@ -420,11 +478,6 @@
           </div>
         `).join("") + `</div>`;
       }
-    }
-
-    function togglePayment() {
-      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
-      document.getElementById("bankBox").classList.toggle("hidden", method !== "โอนเงินเข้าบัญชี");
     }
 
     function copyBankAccount() {
@@ -487,16 +540,10 @@
         return;
       }
 
-      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
       const slipInput = document.getElementById("slipFile");
-      let slipBase64 = "";
-      let slipMimeType = "";
-
-      if (paymentMethod === "โอนเงินเข้าบัญชี") {
-        if (!slipInput.files[0]) {
-          alert("กรุณาแนบสลิปการโอนเงินก่อนยืนยันครับ");
-          return;
-        }
+      if (!slipInput.files[0]) {
+        alert("กรุณาแนบสลิปการโอนเงินก่อนยืนยันครับ");
+        return;
       }
 
       const btn = document.getElementById("submitBtn");
@@ -504,12 +551,7 @@
       btn.textContent = "⏳ กำลังส่งคำสั่งซื้อ กรุณารอสักครู่...";
 
       try {
-        if (paymentMethod === "โอนเงินเข้าบัญชี" && slipInput.files[0]) {
-          const compressed = await compressImageToBase64(slipInput.files[0]);
-          slipBase64 = compressed.base64;
-          slipMimeType = compressed.mimeType;
-        }
-
+        const compressed = await compressImageToBase64(slipInput.files[0]);
         const deliverySlot = document.getElementById("deliverySlot").value;
         const note = document.getElementById("note").value.trim();
         const fullAddress =
@@ -525,9 +567,9 @@
           fullAddress,
           itemsText,
           total,
-          paymentMethod,
-          slipBase64,
-          slipMimeType
+          paymentMethod: "โอนเงินเข้าบัญชี",
+          slipBase64: compressed.base64,
+          slipMimeType: compressed.mimeType
         };
 
         const res = await fetch(SCRIPT_URL, {
@@ -541,7 +583,7 @@
           document.getElementById("floatingBar").classList.add("hidden");
           document.getElementById("resultOrderId").textContent = result.orderId;
           document.getElementById("resultSummary").textContent =
-            `รอบจัดส่ง: ${deliverySlot}\n\nรายการสินค้า:\n${itemsText}\n\nยอดรวมสินค้า: ${total.toLocaleString()} บาท\nวิธีชำระเงิน: ${paymentMethod}`;
+            `รอบจัดส่ง: ${deliverySlot}\n\nรายการสินค้า:\n${itemsText}\n\nยอดรวมสินค้า: ${total.toLocaleString()} บาท\nวิธีชำระเงิน: โอนเงินเข้าบัญชี (แนบสลิปแล้ว)`;
           document.getElementById("successBox").classList.remove("hidden");
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
