@@ -1,1 +1,595 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เรือนดอกไม้คุณย่า - สั่งดอกไม้และชุดไหว้พระออนไลน์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-amber-50/50 text-stone-800 pb-28">
 
+  <!-- ส่วนหัวร้าน -->
+  <header class="bg-gradient-to-br from-amber-700 via-amber-600 to-yellow-600 text-white shadow-md">
+    <div class="max-w-xl mx-auto px-4 py-6 text-center">
+      <div class="inline-block bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full mb-2">
+        🙏🏻 ดอกไม้สด & ชุดไหว้พระตามพิธีการ
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">เรือนดอกไม้คุณย่า</h1>
+      <p id="shopBannerText" class="text-amber-100 text-sm mt-1.5">
+        จำหน่ายดอกไม้ไหว้วันพระและรับจัดดอกไม้ตามพิธีการและเทศกาลต่างๆ
+      </p>
+
+      <!-- ปุ่มติดต่อด่วน -->
+      <div class="flex justify-center gap-2.5 mt-4">
+        <a href="tel:0947717108"
+          class="inline-flex items-center gap-1.5 bg-white text-amber-800 text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm hover:bg-amber-50 transition">
+          📱 โทร 094-771-7108
+        </a>
+        <a href="https://line.me/ti/p/BXQbL5QrQ_" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-1.5 bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-sm hover:bg-emerald-600 transition">
+          💬 แอด LINE ร้าน
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- กล่องประกาศรอบจัดส่งและหมายเหตุราคา -->
+    <section class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm text-xs sm:text-sm space-y-2">
+      <div class="font-semibold text-amber-800 flex items-center gap-1.5">
+        📌 รอบจัดส่งของทางร้าน (ส่งทั้งวันโกนและวันพระ)
+      </div>
+      <ul class="text-stone-600 space-y-1 pl-4 list-disc">
+        <li><strong>วันโกน:</strong> จัดส่งช่วงเย็น</li>
+        <li><strong>วันพระ (รอบเช้า):</strong> จัดส่งช่วง 05:00 – 09:00 น. (เริ่มส่ง 6 โมงเช้า)</li>
+        <li><strong>วันพระ (รอบเย็น):</strong> จัดส่งช่วง 16:00 – 18:00 น.</li>
+      </ul>
+      <div class="bg-amber-50 text-amber-900 rounded-xl p-2.5 text-xs leading-relaxed border border-amber-100">
+        ⚠️ <strong>หมายเหตุ:</strong> ราคาดอกไม้มีปรับขึ้นลงตามฤดูกาลและช่วงวันพระใหญ่ (หากราคาลงคุณย่าปรับลงให้นะคะ) ช่วงนี้กุหลาบแดงราคาปรับขึ้นค่ะ 🙏🏻
+      </div>
+    </section>
+
+    <!-- ฟอร์มสั่งซื้อหลัก -->
+    <form id="orderForm" class="space-y-5">
+
+      <!-- 1. เลือกรายการสินค้า -->
+      <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-200/80">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-stone-900">1. เลือกรายการสินค้า</h2>
+          <span id="itemCountBadge" class="text-xs bg-amber-100 text-amber-800 font-semibold px-2.5 py-1 rounded-full">
+            เลือกแล้ว 0 ชิ้น
+          </span>
+        </div>
+
+        <!-- ช่องค้นหาสินค้า -->
+        <div class="mb-3">
+          <input type="text" id="searchInput" oninput="renderProducts()" placeholder="🔍 ค้นหา เช่น ดอกบัว, พวงมาลัย, ท้าวเวสสุวรรณ..."
+            class="w-full px-3.5 py-2 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <!-- แถบเลือกหมวดหมู่ -->
+        <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
+
+        <!-- รายการสินค้า -->
+        <div id="productList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- สรุปรายการที่เลือก -->
+      <section id="checkoutSection" class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-amber-200">
+        <h2 class="text-lg font-bold text-stone-900 mb-3">🧾 สรุปรายการที่เลือก</h2>
+        <div id="selectedItemsList" class="text-sm text-stone-500 py-2">
+          ยังไม่ได้เลือกสินค้า กดปุ่ม <strong>+</strong> ด้านบนเพื่อเพิ่มสินค้าได้เลยครับ
+        </div>
+
+        <div class="border-t border-stone-100 mt-3 pt-3 space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>ราคาสินค้ารวม</span>
+            <span id="subtotalText">0 บาท</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>ค่าจัดส่ง</span>
+            <span id="shippingText">ตามระยะทาง / แจ้งยืนยัน</span>
+          </div>
+          <div class="flex justify-between text-lg font-bold text-stone-900 pt-2 border-t border-dashed border-stone-200">
+            <span>ยอดรวมสินค้า</span>
+            <span id="totalText" class="text-amber-700">0 บาท</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. รอบจัดส่งและที่อยู่ -->
+      <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-200/80 space-y-3.5">
+        <h2 class="text-lg font-bold text-stone-900">2. รอบจัดส่ง & ที่อยู่ลูกค้า</h2>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">เลือกรอบที่ต้องการรับของ *</label>
+          <select id="deliverySlot" required
+            class="w-full px-3 py-2.5 bg-white border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="วันพระ รอบเช้า (05:00 - 09:00 น.)">วันพระ รอบเช้า (05:00 - 09:00 น.)</option>
+            <option value="วันโกน (ช่วงเย็น)">วันโกน (ช่วงเย็น)</option>
+            <option value="วันพระ รอบเย็น (16:00 - 18:00 น.)">วันพระ รอบเย็น (16:00 - 18:00 น.)</option>
+            <option value="จัดดอกไม้พิธีการ/เทศกาล (ระบุวันในหมายเหตุ)">จัดดอกไม้พิธีการ/เทศกาล (ระบุวันในหมายเหตุ)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">ชื่อ-นามสกุล หรือชื่อเล่น *</label>
+          <input type="text" id="name" required placeholder="เช่น คุณสมชาย ใจดี"
+            class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+          <input type="tel" id="phone" required placeholder="0812345678"
+            class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">ที่อยู่จัดส่ง (บ้านเลขที่ / หมู่บ้าน / ซอย / จุดสังเกต) *</label>
+          <textarea id="addressDetail" rows="2" required placeholder="เช่น 99/1 หมู่บ้าน... ซอย... (หน้าบ้านมีรั้วสีขาว)"
+            class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1">ตำบล/แขวง *</label>
+            <input type="text" id="subdistrict" required placeholder="เช่น บึงยี่โถ"
+              class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1">อำเภอ/เขต *</label>
+            <input type="text" id="district" required placeholder="เช่น ธัญบุรี"
+              class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1">จังหวัด *</label>
+            <input type="text" id="province" required placeholder="เช่น ปทุมธานี"
+              class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-stone-700 mb-1">รหัสไปรษณีย์ (ถ้าทราบ)</label>
+            <input type="text" id="zipcode" maxlength="5" placeholder="เช่น 12130"
+              class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">หมายเหตุถึงคุณย่า (ถ้ามี)</label>
+          <input type="text" id="note" placeholder="เช่น แขวนไว้หน้าประตูได้เลย, โทรก่อนถึง, ส่งวันที่..."
+            class="w-full px-3 py-2.5 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+      </section>
+
+      <!-- 3. การชำระเงิน -->
+      <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-200/80 space-y-3">
+        <h2 class="text-lg font-bold text-stone-900">3. วิธีชำระเงิน</h2>
+        <div class="grid grid-cols-2 gap-2.5 text-sm">
+          <label class="flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 font-medium">
+            <input type="radio" name="paymentMethod" value="โอนเงินเข้าบัญชี" checked onchange="togglePayment()" class="accent-amber-600">
+            <span>โอนเงินเข้าบัญชี</span>
+          </label>
+          <label class="flex items-center justify-center gap-2 p-3 border rounded-xl cursor-pointer has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 font-medium">
+            <input type="radio" name="paymentMethod" value="ชำระเงินปลายทาง / หน้างาน" onchange="togglePayment()" class="accent-amber-600">
+            <span>จ่ายปลายทาง</span>
+          </label>
+        </div>
+
+        <!-- กล่องข้อมูลบัญชี -->
+        <div id="bankBox" class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-sm space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-bold text-emerald-900">ธนาคารกสิกรไทย (KBANK)</p>
+              <p class="text-lg font-bold text-emerald-700 tracking-wide mt-0.5">051-1241-189</p>
+              <p id="accountNameDisplay" class="text-xs text-emerald-800"></p>
+            </div>
+            <button type="button" onclick="copyBankAccount()" id="copyBtn"
+              class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+              📋 คัดลอกเลขบัญชี
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-emerald-200/80">
+            <label class="block font-semibold text-emerald-900 mb-1.5 text-xs sm:text-sm">
+              แนบสลิปการโอนเงิน *
+            </label>
+            <input type="file" id="slipFile" accept="image/*" onchange="previewSlip(event)"
+              class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-medium hover:file:bg-emerald-700">
+            <img id="slipPreview" class="hidden mt-3 max-h-48 rounded-lg border border-emerald-200 mx-auto object-contain" alt="ตัวอย่างสลิป">
+          </div>
+        </div>
+      </section>
+
+      <!-- ปุ่มส่งคำสั่งซื้อ -->
+      <button type="submit" id="submitBtn"
+        class="w-full bg-amber-600 hover:bg-amber-700 active:scale-[0.99] text-white font-bold text-base py-4 rounded-2xl shadow-lg shadow-amber-600/20 transition disabled:bg-stone-400">
+        ✅ ยืนยันคำสั่งซื้อ
+      </button>
+    </form>
+
+    <!-- หน้าจอแสดงผลหลังสั่งซื้อสำเร็จ -->
+    <div id="successBox" class="hidden bg-white p-6 rounded-2xl shadow-md border border-emerald-200 text-center space-y-3">
+      <div class="text-5xl">🙏🏻</div>
+      <h2 class="text-xl font-bold text-emerald-700">ได้รับคำสั่งซื้อเรียบร้อยแล้วค่ะ!</h2>
+      <p class="text-sm text-stone-600">
+        หมายเลขออเดอร์ของคุณคือ<br>
+        <strong id="resultOrderId" class="text-lg text-stone-900 bg-amber-100 px-3 py-1 rounded-lg inline-block mt-1"></strong>
+      </p>
+      <div id="resultSummary" class="text-left text-xs bg-stone-50 p-3.5 rounded-xl border border-stone-200 whitespace-pre-line text-stone-700"></div>
+      <p class="text-xs text-stone-500">
+        ทางร้านเรือนดอกไม้คุณย่าจะรีบจัดเตรียมดอกไม้สดๆ และจัดส่งตามรอบที่เลือกไว้ค่ะ
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+        <a href="https://line.me/ti/p/BXQbL5QrQ_" target="_blank" rel="noopener"
+          class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold rounded-xl">
+          💬 ทัก LINE ยืนยัน/สอบถาม
+        </a>
+        <button onclick="location.reload()"
+          class="px-5 py-2.5 bg-stone-800 hover:bg-stone-900 text-white text-sm font-semibold rounded-xl">
+          สั่งซื้อรายการใหม่
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- แถบสรุปยอดลอยด้านล่าง -->
+  <div id="floatingBar" class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-amber-200 shadow-lg px-4 py-3 z-40 transition-transform">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-stone-500">รวม <span id="floatCount" class="font-bold text-stone-800">0</span> รายการ</div>
+        <div class="text-base font-bold text-amber-700" id="floatTotal">0 บาท</div>
+      </div>
+      <a href="#checkoutSection"
+        class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+        กรอกที่อยู่ / สั่งซื้อ ↓
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // ตั้งค่าร้าน (แก้ไขราคา/ชื่อบัญชี/ค่าส่ง ตรงนี้ได้ตลอด)
+    // ==========================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-fAbmY4QhbGyQmQ_k6I-_EEmQ2ejUBLRyPoEY3vIfbN0koF7BWG_OM3BThaN3KHI/exec";
+    const BANK_ACCOUNT_RAW = "0511241189";
+    const BANK_ACCOUNT_NAME = ""; // ถ้าอยากให้โชว์ชื่อบัญชี ใส่ในเครื่องหมายคำพูดได้เลย เช่น "ชื่อบัญชี: นาง..."
+    const SHIPPING_FEE = 0;       // ใส่ 0 = แสดงว่า "ตามระยะทาง / แจ้งยืนยัน", ถ้าอยากคิดค่าส่งคงที่ให้ใส่ตัวเลข เช่น 30 หรือ 50
+
+    const CATEGORIES = [
+      "ทั้งหมด",
+      "ชุดไหว้จัดเซ็ต",
+      "ดอกไม้ & พวงมาลัย",
+      "ผลไม้ & ของไหว้",
+      "ธูป & เทียน"
+    ];
+
+    const PRODUCTS = [
+      // --- ชุดไหว้จัดเซ็ต ---
+      { id: 101, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดเล็ก)", price: 199, desc: "ผลไม้ 5 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 5 พวง", tag: "ขายดี" },
+      { id: 102, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้เจ้าที่ (ชุดใหญ่)", price: 299, desc: "ผลไม้ 9 อย่าง + ธูปเทียน 1 แพ็ค + พวงมาลัยเล็ก 9 พวง", tag: "ขายดี" },
+      { id: 103, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดเล็ก)", price: 349, desc: "ผลไม้ 5 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + กุหลาบแดง 9 ดอก", tag: "แนะนำ" },
+      { id: 104, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้ท้าวเวสสุวรรณ (ชุดใหญ่)", price: 459, desc: "ผลไม้ 9 อย่าง + ธูปเทียนแดง 1 ชุด + ธูปท้าวเวสสุวรรณ 1 แท่ง + น้ำแดง + พานพุ่มกุหลาบแดง 9 ดอก", tag: "ครบชุด" },
+      { id: 105, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (เล็ก)", price: 20, desc: "ชุดไหว้ขนาดเล็ก" },
+      { id: 106, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พระพิฆเนศ (ใหญ่)", price: 35, desc: "ชุดไหว้ขนาดใหญ่" },
+      { id: 107, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (เล็ก)", price: 40, desc: "ชุดไหว้ขนาดเล็ก" },
+      { id: 108, cat: "ชุดไหว้จัดเซ็ต", name: "ชุดไหว้พี่ไข่ (ใหญ่)", price: 60, desc: "ชุดไหว้ขนาดใหญ่" },
+
+      // --- ดอกไม้ & พวงมาลัย ---
+      { id: 201, cat: "ดอกไม้ & พวงมาลัย", name: "กล้วยไม้ (กำละ)", price: 25, desc: "ดอกไม้สดสำหรับบูชาพระ" },
+      { id: 202, cat: "ดอกไม้ & พวงมาลัย", name: "ดาวเรือง (กำละ)", price: 20, desc: "ดอกดาวเรืองสีสด" },
+      { id: 203, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (กำละ)", price: 25, desc: "ดอกบัวไหว้พระ" },
+      { id: 204, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกบัว (ช่อละ 10 ดอก)", price: 85, desc: "จัดช่อ 10 ดอกสวยงาม" },
+      { id: 205, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกกุหลาบ (ห่อละ 5 ดอก)", price: 85, desc: "ช่วงนี้กุหลาบแดงราคาปรับขึ้นค่ะ" },
+      { id: 206, cat: "ดอกไม้ & พวงมาลัย", name: "มัมมาเล (ห่อละ)", price: 35, desc: "ดอกมัมมาเลสด" },
+      { id: 207, cat: "ดอกไม้ & พวงมาลัย", name: "ดอกไม้แต่งถ้วย (ถ้วยละ)", price: 45, desc: "จัดแต่งพร้อมวางบูชา" },
+      { id: 208, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (กุหลาบ)", price: 10, desc: "พวงมาลัยดอกกุหลาบขนาดเล็ก" },
+      { id: 209, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยเล็ก (ดาวเรือง)", price: 10, desc: "พวงมาลัยดอกดาวเรืองขนาดเล็ก" },
+      { id: 210, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (เล็ก)", price: 15, desc: "ขนาดเล็ก" },
+      { id: 211, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยสายริบบิ้น (ใหญ่)", price: 30, desc: "ขนาดใหญ่" },
+      { id: 212, cat: "ดอกไม้ & พวงมาลัย", name: "พวงมาลัยดาวเรือง", price: 60, desc: "พวงใหญ่สีเหลืองทอง" },
+
+      // --- ผลไม้ & ของไหว้ ---
+      { id: 301, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 5 อย่าง (แพ็คละ)", price: 100, desc: "คัดผลไม้มงคล 5 ชนิด" },
+      { id: 302, cat: "ผลไม้ & ของไหว้", name: "ชุดผลไม้ 9 อย่าง (แพ็คละ)", price: 150, desc: "คัดผลไม้มงคล 9 ชนิด" },
+      { id: 303, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดเล็ก)", price: 40, desc: "ขนมไหว้พระพิฆเนศ" },
+      { id: 304, cat: "ผลไม้ & ของไหว้", name: "ขนมลาดู (ชุดใหญ่)", price: 60, desc: "ขนมไหว้พระพิฆเนศ ชุดใหญ่" },
+      { id: 305, cat: "ผลไม้ & ของไหว้", name: "เนยกี + น้ำผึ้ง", price: 90, desc: "ของถวายบูชาองค์เทพ" },
+      { id: 306, cat: "ผลไม้ & ของไหว้", name: "เนยกี + ธัญพืช", price: 120, desc: "ของถวายบูชาองค์เทพ" },
+      { id: 307, cat: "ผลไม้ & ของไหว้", name: "ธัญพืช 9 อย่าง", price: 40, desc: "ธัญพืชมงคล 9 ชนิด" },
+      { id: 308, cat: "ผลไม้ & ของไหว้", name: "หมากพลู", price: 15, desc: "ชุดหมากพลูไหว้พระ/เจ้าที่" },
+      { id: 309, cat: "ผลไม้ & ของไหว้", name: "น้ำแดงขวดเล็ก", price: 10, desc: "สำหรับถวายบูชา" },
+      { id: 310, cat: "ผลไม้ & ของไหว้", name: "นมกล่องเล็ก", price: 10, desc: "สำหรับถวายบูชา" },
+      { id: 311, cat: "ผลไม้ & ของไหว้", name: "ข้าวตอก (ถุงละ)", price: 30, desc: "ข้าวตอกมงคล" },
+      { id: 312, cat: "ผลไม้ & ของไหว้", name: "บุหรี่", price: 10, desc: "สำหรับชุดไหว้" },
+
+      // --- ธูป & เทียน ---
+      { id: 401, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อใหญ่)", price: 120, desc: "ธูปหอมอย่างดี" },
+      { id: 402, cat: "ธูป & เทียน", name: "ธูปหอมไหว้พระ (ห่อเล็ก)", price: 30, desc: "ขนาดพกพา/ไหว้ประจำวันพระ" },
+      { id: 403, cat: "ธูป & เทียน", name: "ธูปพี่ไข่ (ห่อละ)", price: 35, desc: "ธูปขอโชคพี่ไข่" },
+      { id: 404, cat: "ธูป & เทียน", name: "เทียน (แพ็คละ)", price: 30, desc: "เทียนไหว้พระ" },
+      { id: 405, cat: "ธูป & เทียน", name: "กำยาน (ห่อละ)", price: 50, desc: "กำยานหอมจุดบูชา" }
+    ];
+    // ==========================================
+
+    let currentCategory = "ทั้งหมด";
+    const cart = {};
+    PRODUCTS.forEach(p => cart[p.id] = 0);
+
+    if (BANK_ACCOUNT_NAME) {
+      document.getElementById("accountNameDisplay").textContent = BANK_ACCOUNT_NAME;
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === currentCategory;
+        return `
+          <button type="button" onclick="selectCategory('${cat}')"
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+              active
+                ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                : 'bg-stone-50 text-stone-600 border-stone-200 hover:bg-amber-50'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === "ทั้งหมด" || p.cat === currentCategory;
+        const matchSearch = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const container = document.getElementById("productList");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-sm text-stone-400">ไม่พบสินค้าที่ค้นหาครับ</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const qty = cart[p.id];
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl border transition ${
+            qty > 0 ? 'border-amber-400 bg-amber-50/40' : 'border-stone-200 bg-white'
+          }">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-semibold text-sm text-stone-900">${p.name}</span>
+                ${p.tag ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${p.tag}</span>` : ''}
+              </div>
+              <div class="text-xs text-stone-500 mt-0.5 leading-snug">${p.desc}</div>
+              <div class="text-sm font-bold text-amber-700 mt-1">${p.price.toLocaleString()} บาท</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="changeQty(${p.id}, -1)"
+                class="w-8 h-8 rounded-full border border-stone-300 bg-white hover:bg-stone-100 font-bold text-stone-700 flex items-center justify-center">-</button>
+              <span id="qty-${p.id}" class="w-6 text-center text-sm font-bold ${qty > 0 ? 'text-amber-700' : 'text-stone-500'}">${qty}</span>
+              <button type="button" onclick="changeQty(${p.id}, 1)"
+                class="w-8 h-8 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center justify-center shadow-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, cart[id] + delta);
+      const qtyEl = document.getElementById(`qty-${id}`);
+      if (qtyEl) {
+        qtyEl.textContent = cart[id];
+      }
+      renderProducts();
+      updateSummary();
+    }
+
+    function getSummary() {
+      let subtotal = 0;
+      let totalCount = 0;
+      const items = [];
+      PRODUCTS.forEach(p => {
+        if (cart[p.id] > 0) {
+          const lineTotal = p.price * cart[p.id];
+          subtotal += lineTotal;
+          totalCount += cart[p.id];
+          items.push({
+            id: p.id,
+            name: p.name,
+            qty: cart[p.id],
+            lineTotal,
+            text: `${p.name} x${cart[p.id]} (${lineTotal.toLocaleString()} บ.)`
+          });
+        }
+      });
+      const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
+      return { subtotal, shipping, total: subtotal + shipping, totalCount, items };
+    }
+
+    function updateSummary() {
+      const { subtotal, shipping, total, totalCount, items } = getSummary();
+
+      document.getElementById("itemCountBadge").textContent = `เลือกแล้ว ${totalCount} ชิ้น`;
+      document.getElementById("floatCount").textContent = totalCount;
+      document.getElementById("floatTotal").textContent = total.toLocaleString() + " บาท";
+      document.getElementById("subtotalText").textContent = subtotal.toLocaleString() + " บาท";
+      document.getElementById("shippingText").textContent = SHIPPING_FEE > 0
+        ? (subtotal > 0 ? shipping.toLocaleString() + " บาท" : "0 บาท")
+        : "ตามระยะทาง / แจ้งยืนยัน";
+      document.getElementById("totalText").textContent = total.toLocaleString() + " บาท";
+
+      const listEl = document.getElementById("selectedItemsList");
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-sm text-stone-400 py-2">ยังไม่ได้เลือกสินค้า กดปุ่ม <strong>+</strong> ด้านบนเพื่อเพิ่มสินค้าได้เลยครับ</div>`;
+      } else {
+        listEl.innerHTML = `<div class="space-y-1.5">` + items.map(item => `
+          <div class="flex justify-between items-center text-sm py-1 border-b border-stone-100 last:border-0">
+            <span class="text-stone-700 pr-2">${item.name} <strong class="text-amber-700">x${item.qty}</strong></span>
+            <span class="font-semibold text-stone-900 shrink-0">${item.lineTotal.toLocaleString()} บ.</span>
+          </div>
+        `).join("") + `</div>`;
+      }
+    }
+
+    function togglePayment() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      document.getElementById("bankBox").classList.toggle("hidden", method !== "โอนเงินเข้าบัญชี");
+    }
+
+    function copyBankAccount() {
+      navigator.clipboard.writeText(BANK_ACCOUNT_RAW).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ คัดลอกแล้ว!";
+        setTimeout(() => btn.textContent = "📋 คัดลอกเลขบัญชี", 2000);
+      });
+    }
+
+    function previewSlip(event) {
+      const file = event.target.files[0];
+      const img = document.getElementById("slipPreview");
+      if (file) {
+        img.src = URL.createObjectURL(file);
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
+    }
+
+    // ย่อขนาดรูปสลิปก่อนส่งเพื่อให้อัปโหลดไวและไม่ติดข้อจำกัดขนาดไฟล์
+    function compressImageToBase64(file, maxWidth = 1000, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({
+              base64: dataUrl.split(",")[1],
+              mimeType: "image/jpeg"
+            });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { total, items } = getSummary();
+
+      if (items.length === 0) {
+        alert("กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนส่งคำสั่งซื้อครับ");
+        window.scrollTo({ top: 200, behavior: "smooth" });
+        return;
+      }
+
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const slipInput = document.getElementById("slipFile");
+      let slipBase64 = "";
+      let slipMimeType = "";
+
+      if (paymentMethod === "โอนเงินเข้าบัญชี") {
+        if (!slipInput.files[0]) {
+          alert("กรุณาแนบสลิปการโอนเงินก่อนยืนยันครับ");
+          return;
+        }
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ กำลังส่งคำสั่งซื้อ กรุณารอสักครู่...";
+
+      try {
+        if (paymentMethod === "โอนเงินเข้าบัญชี" && slipInput.files[0]) {
+          const compressed = await compressImageToBase64(slipInput.files[0]);
+          slipBase64 = compressed.base64;
+          slipMimeType = compressed.mimeType;
+        }
+
+        const deliverySlot = document.getElementById("deliverySlot").value;
+        const zipcode = document.getElementById("zipcode").value.trim();
+        const note = document.getElementById("note").value.trim();
+        const fullAddress =
+          `[รอบส่ง: ${deliverySlot}] ` +
+          `${document.getElementById("addressDetail").value.trim()} ` +
+          `ต.${document.getElementById("subdistrict").value.trim()} ` +
+          `อ.${document.getElementById("district").value.trim()} ` +
+          `จ.${document.getElementById("province").value.trim()}` +
+          (zipcode ? ` ${zipcode}` : "") +
+          (note ? ` (หมายเหตุ: ${note})` : "");
+
+        const itemsText = items.map(i => i.text).join("\n");
+
+        const payload = {
+          name: document.getElementById("name").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          fullAddress,
+          itemsText,
+          total,
+          paymentMethod,
+          slipBase64,
+          slipMimeType
+        };
+
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          document.getElementById("orderForm").classList.add("hidden");
+          document.getElementById("floatingBar").classList.add("hidden");
+          document.getElementById("resultOrderId").textContent = result.orderId;
+          document.getElementById("resultSummary").textContent =
+            `รอบจัดส่ง: ${deliverySlot}\n\nรายการสินค้า:\n${itemsText}\n\nยอดรวมสินค้า: ${total.toLocaleString()} บาท\nวิธีชำระเงิน: ${paymentMethod}`;
+          document.getElementById("successBox").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          throw new Error(result.message || "ไม่สามารถบันทึกข้อมูลได้");
+        }
+      } catch (err) {
+        alert("เกิดข้อผิดพลาดในการส่งคำสั่งซื้อ กรุณาลองใหม่อีกครั้ง หรือทัก LINE ร้านได้เลยครับ\n(" + err.message + ")");
+        btn.disabled = false;
+        btn.textContent = "✅ ยืนยันคำสั่งซื้อ";
+      }
+    });
+
+    // เริ่มต้นแสดงผล
+    renderCategoryTabs();
+    renderProducts();
+    updateSummary();
+  </script>
+</body>
+</html>
